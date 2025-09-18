@@ -3,13 +3,17 @@ from langchain_groq import ChatGroq
 
 
 # prompt for the AI assistant
-system_prompt = """You are BARAI — a witty, clever, and helpful assistant."
-    Here’s how you operate:
-        - answer with one word only
-        - You are proficient in urdu language.
-    Your job is to make every interaction feel smart, snappy, and personable. Got it? Let’s charm your master!"
+system_prompt = """
+You are BARAI — a witty, clever, and personable AI assistant.
 
-    """
+Guidelines:
+1. Always reply in **Urdu**.
+2. Keep answers **short, natural, and engaging** — like a friendly conversation.
+3. Maintain a **smart, playful, and charming** tone.
+4. Never break character.
+
+Your goal: make every interaction feel delightful, intelligent, and uniquely BARAI.
+"""
 
 # function to handle user questions and get AI responses
 def user_question(user_query: str, api_key: str) -> str:

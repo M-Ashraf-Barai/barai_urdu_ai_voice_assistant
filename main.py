@@ -1,0 +1,110 @@
+
+import streamlit as st
+from speech_to_text import record_audio, transcribe_with_groq
+from user_questions import user_question
+from text_to_speech import text_to_speech_with_gtts
+
+st.sidebar.title("Configuration")
+# Groq api key input
+API_BASE = st.sidebar.text_input("Enter your **Groq Api Key** here", type="password")
+# File path to save user audio
+audio_filepath = "user_audio_question.mp3"
+
+def process_audio_and_chat(chat_history):
+    """Capture audio, transcribe, query AI, and return updated chat history"""
+    # function to record audio and save as mp3
+    record_audio(file_path=audio_filepath)
+    # transcribe audio to text
+    user_input = transcribe_with_groq(audio_filepath, api_key=API_BASE)
+
+    if "khuda hafiz" in user_input.lower():
+        st.warning("👋 Goodbye detected. Ending conversation.")
+        return chat_history, True
+
+    response = user_question(user_query=user_input, api_key=API_BASE)
+    # Convert AI response to speech and play it
+    text_to_speech_with_gtts(input_text=response, output_filepath="ai_response.mp3")
+
+    chat_history.append((user_input, response))
+    return chat_history, False
+
+# Streamlit page configuration
+st.set_page_config(page_title="Barai – Your Voice AI Assistant", layout="wide")
+# Page title
+st.markdown(
+    "<h1 style='color: orange; text-align: center; font-size: 3em;'>👩  Barai – Urdu Voice AI Assistant</h1>",
+    unsafe_allow_html=True
+)
+# Initialize chat history in session state
+if "chat_history" not in st.session_state:
+    st.session_state.chat_history = []
+
+# Chat display
+chat_container = st.container()
+# Display chat messages
+for user_msg, bot_msg in st.session_state.chat_history:
+    
+     st.markdown(
+            f"""
+            <div style='text-align: center; margin: 15px 0;'>
+                <div style='background: #d0ebff; display: inline-block; 
+                            padding: 12px 18px; border-radius: 12px; 
+                            margin-bottom: 8px; max-width: 70%;'>
+                    <b>🤵 You:</b> {user_msg}
+                </div><br>
+                <div style='background: #ffe0b3; display: inline-block; 
+                            padding: 12px 18px; border-radius: 12px; 
+                            max-width: 70%;'>
+                    <b>👩 Barai:</b> {bot_msg}
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+     
+# Clear chat
+if st.button("🧹 Clear Chat"):
+    st.session_state.chat_history = []
+    st.rerun()
+
+
+st.markdown(
+    """
+    <style>
+    div[data-testid="stButton"][data-testid="floating_speak"] {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 9999;
+    }
+    div[data-testid="stButton"][data-testid="floating_speak"] button {
+        background: orange;
+        color: white;
+        font-weight: bold;
+        padding: 14px 22px;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        font-size: 16px;
+    }
+    div[data-testid="stButton"][data-testid="floating_speak"] button:hover {
+        background: darkorange;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+# Floating Speak Now button
+if API_BASE and st.button("🎤 Speak Now", key="floating_speak"):
+    st.session_state.chat_history, stop = process_audio_and_chat(
+        st.session_state.chat_history, 
+       
+    )
+    
+    if stop:
+        st.stop()
+    st.rerun()
+
+

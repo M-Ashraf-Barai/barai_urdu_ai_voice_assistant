@@ -1,10 +1,12 @@
 
+
 [project]
-name = "speaking-chatbot"
+name = "barai-urdu-ai-voice-assistant"
 version = "0.1.0"
-description = "Urdu Voice AI Assistant with Streamlit"
-readme = "README.md"
-requires-python = ">=3.11"
+description = "Streamlit Urdu AI Voice Assistant"
+authors = [{ name = "Ashraf" }]
+requires-python = ">=3.10"
+
 
 dependencies = [
     "streamlit>=1.39.0",
@@ -12,8 +14,11 @@ dependencies = [
     "gtts>=2.5.4",
     "langchain>=0.3.27",
     "langchain-groq>=0.3.8",
-    "langgraph>=0.6.6",
     "opencv-python>=4.12.0.88",
     "pydub>=0.25.1",
     "speechrecognition>=3.14.3",
 ]
+
+
+[tool.uv]
+package-mode = false

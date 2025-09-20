@@ -14,8 +14,7 @@ Barai is a voice-enabled AI chatbot that allows users to interact in Urdu using 
 - `speech_to_text.py`: Audio recording and transcription
 - `text_to_speech.py`: Converts text to speech and plays audio
 - `user_questions.py`: Handles AI chat logic with Groq Llama
-- `ai_response.mp3`, `user_audio_question.mp3`: Audio files for responses and user input
-- `test_speech_to_text.mp3`, `test_text_to_speech.mp3`: Test audio files
+- `ai_audio_answer.mp3`, `user_audio_question.mp3`: Audio files for responses and user input
 - `pyproject.toml`, `uv.lock`: Dependency management
 
 ## Setup
@@ -29,7 +28,7 @@ Barai is a voice-enabled AI chatbot that allows users to interact in Urdu using 
    ```
    Or manually install:
    ```
-   uv add streamlit groq langchain_groq gtts pydub SpeechRecognition
+   uv add "streamlit>=1.49.1" "groq>=0.31.0" "langchain-groq>=0.3.8" "gtts>=2.5.4" "pydub>=0.25.1" "speechrecognition>=3.14.3" "pyaudio==0.2.14" "pygame>=2.6.1"
    ```
 3. Run the app:
    ```

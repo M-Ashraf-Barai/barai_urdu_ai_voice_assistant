@@ -1,8 +1,0 @@
-[theme]
-base="light"
-
-[client]
-showErrorDetails = false
-
-[ui]
-hideTopBar = true

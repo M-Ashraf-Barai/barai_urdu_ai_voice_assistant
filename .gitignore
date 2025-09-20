@@ -1,10 +1,39 @@
-# Python-generated files
+"# Git ignore file" 
+# Python cache
 __pycache__/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
+*.py[cod]
+*.pyo
+*.pyd
+*.pdb
 
-# Virtual environments
-.venv
+# Virtual environment
+.venv/
+env/
+venv/
+
+# Streamlit config
+.streamlit/
+
+# Audio/video files
+*.mp3
+*.wav
+*.ogg
+*.flac
+
+# Logs & temp files
+*.log
+*.tmp
+*.swp
+
+# IDE/project settings
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Dependency lock/caches
+*.egg-info/
+.eggs/
+*.lock

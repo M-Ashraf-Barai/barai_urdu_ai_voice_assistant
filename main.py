@@ -129,27 +129,13 @@ st.markdown(
 )
 
 
-# WITHOUT LOADER
-# if API_BASE and st.button("🎤 Speak Now", key="floating_speak"):
-#     
-#      st.session_state.chat_history, stop = process_audio_and_chat(
-#         st.session_state.chat_history, 
-#     )
-        
-       
-   
-    
-#     if stop:
-#         st.stop()
-#     st.rerun()
 
-# WITH LOADER
 if API_BASE and st.button("🎤 Speak Now", key="floating_speak"):
     # show spinner while recording & transcribing
     with st.spinner("🎙️ Listening..."):
         record_audio(file_path=audio_filepath)   # blocks until you stop speaking
 
-    # once recording finishes, spinner disappears automatically
+    
     with st.spinner("🔎 Transcribing your speech..."):
         user_input = transcribe_with_groq(audio_filepath, api_key=API_BASE)
 
